@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Menu, X } from 'lucide-react';
-// import mmqLogo from '@/assets/mmq-logo.png';
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,77 +15,87 @@ const Navigation = () => {
   }, []);
 
   const navItems = [
-    { label: 'Home', href: '#home' },
-    { label: 'About', href: '#about' },
-    { label: 'Services', href: '#services' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Team', href: '#team' },
-    { label: 'Careers', href: '#careers' },
-    { label: 'Contact', href: '#contact' },
+    { name: 'Home', href: '#home' },
+    { name: 'About', href: '#about' },
+    { name: 'Services', href: '#services' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Team', href: '#team' },
+    { name: 'Careers', href: '#careers' },
+    { name: 'Contact', href: '#contact' },
   ];
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-background/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      isScrolled ? 'nav-glass' : 'bg-transparent'
     }`}>
-      <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <div className="flex items-center space-x-3">
-            <img 
-              src="/lovable-uploads/376ff17f-b1d5-4740-b69a-2a5a58b8bed5.png" 
-              alt="MMQ TECH" 
-              className="h-10 w-auto"
-            />
+      <div className="container mx-auto px-6">
+        <div className="flex items-center justify-between h-20">
+          {/* Logo with glow effect */}
+          <div className="flex items-center space-x-3 group">
+            <div className="relative">
+              <img 
+                src="/lovable-uploads/376ff17f-b1d5-4740-b69a-2a5a58b8bed5.png" 
+                alt="MMQ TECH Logo" 
+                className="h-12 w-auto group-hover:animate-glow-pulse transition-all duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20 rounded-lg blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
+            </div>
+            <span className="text-2xl font-bold gradient-text group-hover:animate-pulse">MMQ TECH</span>
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          {/* Desktop Navigation with hover effects */}
+          <nav className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
               <a
-                key={item.label}
+                key={item.name}
                 href={item.href}
-                className="text-foreground hover:text-primary transition-colors duration-300 font-medium"
+                className="relative text-foreground hover:text-primary transition-all duration-300 font-medium py-2 px-4 rounded-lg hover:bg-primary/10 group"
               >
-                {item.label}
+                <span className="relative z-10">{item.name}</span>
+                <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-accent/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </a>
             ))}
             <Button className="tech-button">
-              Get Started
+              Join the Lab
             </Button>
-          </div>
+          </nav>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Button with animation */}
           <button
-            className="md:hidden text-foreground"
             onClick={() => setIsOpen(!isOpen)}
+            className="md:hidden text-foreground hover:text-primary transition-all duration-300 p-3 rounded-lg hover:bg-primary/10 hover:shadow-lg"
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            <div className="relative">
+              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </div>
           </button>
         </div>
+      </div>
 
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden mt-4 py-4 bg-background/95 backdrop-blur-md rounded-lg">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="block py-2 px-4 text-foreground hover:text-primary transition-colors duration-300"
-                onClick={() => setIsOpen(false)}
-              >
-                {item.label}
-              </a>
-            ))}
-            <div className="px-4 pt-4">
-              <Button className="tech-button w-full">
-                Get Started
+      {/* Enhanced Mobile Navigation */}
+      {isOpen && (
+        <div className="md:hidden nav-glass animate-slide-in-up">
+          <nav className="container mx-auto px-6 py-8">
+            <div className="flex flex-col space-y-6">
+              {navItems.map((item, index) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className="text-foreground hover:text-primary transition-all duration-300 font-medium py-3 px-4 rounded-lg hover:bg-primary/10 hover:shadow-md"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  {item.name}
+                </a>
+              ))}
+              <Button className="tech-button w-full mt-4">
+                Join the Lab
               </Button>
             </div>
-          </div>
-        )}
-      </div>
-    </nav>
+          </nav>
+        </div>
+      )}
+    </header>
   );
 };
 

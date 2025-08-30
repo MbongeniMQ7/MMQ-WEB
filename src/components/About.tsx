@@ -1,88 +1,115 @@
-import { Card, CardContent } from '@/components/ui/card';
-import { Target, Users, Lightbulb, Award } from 'lucide-react';
+import { Lightbulb, Target, Users, Rocket, Brain, Globe } from 'lucide-react';
 
 const About = () => {
-  const values = [
-    {
-      icon: Target,
-      title: 'Mission-Driven',
-      description: 'Delivering high-quality, tailored solutions that drive real business results.'
-    },
-    {
-      icon: Users,
-      title: 'Client-Focused',
-      description: 'Building lasting partnerships through personalized service and support.'
-    },
-    {
-      icon: Lightbulb,
-      title: 'Innovation First',
-      description: 'Leveraging cutting-edge technology to create tomorrow\'s solutions today.'
-    },
-    {
-      icon: Award,
-      title: 'Excellence',
-      description: 'Maintaining the highest standards in every project we undertake.'
-    }
-  ];
-
   return (
-    <section id="about" className="py-20 bg-gradient-to-b from-background to-secondary/30">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            About <span className="gradient-text">MMQ TECH</span>
+    <section id="about" className="py-24 relative overflow-hidden">
+      {/* Background effects */}
+      <div className="absolute inset-0 tech-gradient opacity-30" />
+      <div className="tech-orb w-80 h-80 top-20 right-10 opacity-30" />
+      <div className="tech-orb w-60 h-60 bottom-20 left-10 opacity-20" />
+      
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="text-center mb-20 fade-in">
+          <div className="inline-flex items-center px-6 py-2 rounded-full section-glass border mb-6">
+            <Rocket className="w-5 h-5 text-primary mr-2" />
+            <span className="text-primary font-semibold">INNOVATION LABS</span>
+          </div>
+          <h2 className="text-5xl md:text-6xl font-bold mb-8">
+            Revolutionary <span className="gradient-text">Systems</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            We are a cutting-edge technology company specializing in transforming ideas into 
-            powerful digital experiences through innovative web development, app creation, and Python education.
+          <p className="text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
+            Explore the cutting-edge platforms and technologies we've developed to solve 
+            complex real-world challenges and drive the future of innovation.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
-          <div className="fade-in">
-            <h3 className="text-3xl font-bold mb-6 text-primary">Our Mission</h3>
-            <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-              At MMQ TECH, we're committed to delivering high-quality, tailored solutions while 
-              equipping learners with Python skills to thrive in a tech-driven world. We believe 
-              in empowering businesses and individuals through technology.
-            </p>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Our team combines technical expertise with creative vision to build solutions that 
-              not only meet today's needs but anticipate tomorrow's challenges.
-            </p>
-          </div>
-          
-          <div className="fade-in">
+        <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          <div className="interactive-card p-8 rounded-2xl fade-in hover-lift group">
             <div className="relative">
-              <div className="absolute inset-0 gradient-bg rounded-2xl blur-3xl opacity-20"></div>
-              <Card className="relative hover-lift card-glow border-primary/20">
-                <CardContent className="p-8">
-                  <div className="text-center">
-                    <div className="text-4xl font-bold gradient-text mb-2">99%</div>
-                    <div className="text-muted-foreground mb-4">Client Satisfaction</div>
-                    <div className="text-3xl font-bold gradient-text mb-2">24/7</div>
-                    <div className="text-muted-foreground mb-4">Support Available</div>
-                    <div className="text-3xl font-bold gradient-text mb-2">100%</div>
-                    <div className="text-muted-foreground">Quality Guaranteed</div>
-                  </div>
-                </CardContent>
-              </Card>
+              <div className="w-16 h-16 card-gradient rounded-2xl flex items-center justify-center mb-6 tech-glow group-hover:animate-pulse">
+                <Brain className="w-8 h-8 text-primary-glow" />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
+            </div>
+            <h3 className="text-2xl font-bold mb-4 gradient-text">AI Innovation Lab</h3>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Research and develop AI, ML, predictive systems, and autonomous agents 
+              that revolutionize how we interact with technology.
+            </p>
+            <div className="flex items-center text-primary text-sm font-semibold">
+              <span className="mr-2">39% Active Research</span>
+              <div className="skill-meter flex-1">
+                <div className="skill-fill w-[39%]" />
+              </div>
+            </div>
+          </div>
+
+          <div className="interactive-card p-8 rounded-2xl fade-in hover-lift group">
+            <div className="relative">
+              <div className="w-16 h-16 card-gradient rounded-2xl flex items-center justify-center mb-6 tech-glow group-hover:animate-pulse">
+                <Globe className="w-8 h-8 text-primary-glow" />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
+            </div>
+            <h3 className="text-2xl font-bold mb-4 gradient-text">Systems Lab</h3>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Builds all software systems, integrations, and platforms across MMQ TECH, 
+              creating robust infrastructure for tomorrow's solutions.
+            </p>
+            <div className="flex items-center text-primary text-sm font-semibold">
+              <span className="mr-2">28% Development</span>
+              <div className="skill-meter flex-1">
+                <div className="skill-fill w-[28%]" />
+              </div>
+            </div>
+          </div>
+
+          <div className="interactive-card p-8 rounded-2xl fade-in hover-lift group">
+            <div className="relative">
+              <div className="w-16 h-16 card-gradient rounded-2xl flex items-center justify-center mb-6 tech-glow group-hover:animate-pulse">
+                <Users className="w-8 h-8 text-primary-glow" />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
+            </div>
+            <h3 className="text-2xl font-bold mb-4 gradient-text">HumanTech Lab</h3>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Develop human-centric computing, UX, assistive technologies, and interfaces 
+              that bridge the gap between human needs and technological capability.
+            </p>
+            <div className="flex items-center text-primary text-sm font-semibold">
+              <span className="mr-2">12% Innovation</span>
+              <div className="skill-meter flex-1">
+                <div className="skill-fill w-[12%]" />
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {values.map((value, index) => (
-            <Card key={index} className="hover-lift border-primary/20 fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
-              <CardContent className="p-6 text-center">
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-full mb-4">
-                  <value.icon className="w-8 h-8 text-primary" />
-                </div>
-                <h4 className="text-xl font-semibold mb-3">{value.title}</h4>
-                <p className="text-muted-foreground">{value.description}</p>
-              </CardContent>
-            </Card>
-          ))}
+        {/* Stats section with futuristic design */}
+        <div className="mt-20 text-center">
+          <h3 className="text-3xl font-bold mb-12 gradient-text">Innovation Metrics</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+            <div className="group">
+              <div className="text-4xl font-bold gradient-text mb-2 group-hover:animate-pulse">50+</div>
+              <div className="text-muted-foreground">Team Members</div>
+              <div className="text-xs text-primary mt-1">Brilliant minds from all provinces</div>
+            </div>
+            <div className="group">
+              <div className="text-4xl font-bold gradient-text mb-2 group-hover:animate-pulse">25+</div>
+              <div className="text-muted-foreground">Patents Filed</div>
+              <div className="text-xs text-primary mt-1">Groundbreaking innovations protected</div>
+            </div>
+            <div className="group">
+              <div className="text-4xl font-bold gradient-text mb-2 group-hover:animate-pulse">15+</div>
+              <div className="text-muted-foreground">Startups Launched</div>
+              <div className="text-xs text-primary mt-1">Companies born from our innovations</div>
+            </div>
+            <div className="group">
+              <div className="text-4xl font-bold gradient-text mb-2 group-hover:animate-pulse">1M+</div>
+              <div className="text-muted-foreground">Impact Generated</div>
+              <div className="text-xs text-primary mt-1">Value created across all ventures</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
