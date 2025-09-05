@@ -246,7 +246,7 @@ const Services = () => {
             
             {/* Carousel */}
             <div 
-              className="relative h-[350px] sm:h-[450px] lg:h-[500px] transform-style-preserve-3d transition-transform duration-600 ease-out touch-pan-y"
+              className="relative h-[500px] transform-style-preserve-3d transition-transform duration-600 ease-out touch-pan-y"
               style={{
                 transform: `rotateY(${-currentIndex * 120}deg)`
               }}
@@ -261,7 +261,7 @@ const Services = () => {
                 return (
                   <div
                     key={index}
-                    className={`absolute top-0 left-1/2 w-[300px] sm:w-[350px] lg:w-[400px] h-[350px] sm:h-[450px] lg:h-[500px] transform-style-preserve-3d transition-all duration-600 ${
+                    className={`absolute top-0 left-1/2 w-[400px] h-[500px] transform-style-preserve-3d transition-all duration-600 ${
                       isActive ? 'z-20' : 'z-10'
                     }`}
                     style={{
@@ -351,6 +351,7 @@ const Services = () => {
                   }`}
                 />
               ))}
+            </div>
             </div>
           </div>
         </div>
