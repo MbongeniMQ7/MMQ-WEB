@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Globe, Smartphone, Code, User, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -175,7 +176,7 @@ const Services = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
                 <div className="absolute bottom-4 left-4">
                   <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${services[currentIndex].gradient} flex items-center justify-center mb-2`}>
-                    <services[currentIndex].icon className="w-6 h-6 text-white" />
+                    {React.createElement(services[currentIndex].icon, { className: "w-6 h-6 text-white" })}
                   </div>
                 </div>
               </div>
@@ -290,7 +291,7 @@ const Services = () => {
                       {/* Card Header */}
                       <div className="relative z-10 p-6 border-b border-white/10 backdrop-blur-sm bg-black/20">
                         <div className={`inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br ${service.gradient} rounded-xl mb-4 shadow-lg`}>
-                          <service.icon className="w-8 h-8 text-white" />
+                          {React.createElement(service.icon, { className: "w-8 h-8 text-white" })}
                         </div>
                         <h3 className="text-2xl font-bold text-white mb-2">{service.title}</h3>
                         <p className="text-gray-300 text-sm leading-relaxed">
