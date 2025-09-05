@@ -37,11 +37,11 @@ const Footer = () => {
   ];
 
   const socialLinks = [
-    { icon: Facebook, href: '#', label: 'Facebook' },
-    { icon: Twitter, href: '#', label: 'Twitter' },
-    { icon: Linkedin, href: '#', label: 'LinkedIn' },
-    { icon: Instagram, href: '#', label: 'Instagram' },
-    { icon: Github, href: '#', label: 'GitHub' },
+    { icon: Facebook, href: 'https://www.facebook.com/mmqtech', label: 'Facebook' },
+    { icon: Twitter, href: 'https://twitter.com/mmqtech', label: 'Twitter' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/company/mmq  tech', label: 'LinkedIn' },
+    { icon: Instagram, href: 'https://www.instagram.com/mmq_tech', label: 'Instagram' },
+    { icon: Github, href: 'https://github.com/MbongeniMQ7', label: 'GitHub' },
   ];
 
   return (
@@ -61,15 +61,15 @@ const Footer = () => {
             <div className="space-y-3 text-sm">
               <div className="flex items-center gap-3 text-muted-foreground">
                 <MapPin className="w-4 h-4 text-primary" />
-                <span>123 Tech Street, San Francisco, CA</span>
+                <span>308 Fern Avenue, Randburg South Africa</span>
               </div>
               <div className="flex items-center gap-3 text-muted-foreground">
                 <Phone className="w-4 h-4 text-primary" />
-                <span>+1 (555) 123-4567</span>
+                <span>+27 (76) 369-4578</span>
               </div>
               <div className="flex items-center gap-3 text-muted-foreground">
                 <Mail className="w-4 h-4 text-primary" />
-                <span>hello@mmqtech.com</span>
+                <span>info@mmqtechinvest.co.za</span>
               </div>
             </div>
           </div>
@@ -159,7 +159,13 @@ const Footer = () => {
                 className="hover:text-primary transition-colors"
                 asChild
               >
-                <a href={social.href} aria-label={social.label}>
+                <a 
+                  href={social.href} 
+                  aria-label={social.label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:scale-110 transition-transform duration-200"
+                >
                   <social.icon className="w-4 h-4" />
                 </a>
               </Button>
@@ -167,7 +173,7 @@ const Footer = () => {
           </div>
 
           <div className="text-sm text-muted-foreground">
-            Built with ❤️ by MMQ TECH
+            MMQ TECH(PTY) LTD
           </div>
         </div>
       </div>

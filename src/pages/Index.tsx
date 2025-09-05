@@ -4,7 +4,6 @@ import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Services from '@/components/Services';
 import Projects from '@/components/Projects';
-import Team from '@/components/Team';
 import WhyChooseUs from '@/components/WhyChooseUs';
 import Careers from '@/components/Careers';
 import Contact from '@/components/Contact';
@@ -22,7 +21,6 @@ const Index = () => {
       <Services />
       <Projects />
       <WhyChooseUs />
-      <Team />
       <Careers />
       <Contact />
       <Footer />
