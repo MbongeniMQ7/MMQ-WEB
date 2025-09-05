@@ -7,6 +7,8 @@ const Services = () => {
   const navigate = useNavigate();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [touchStart, setTouchStart] = useState(0);
+  const [touchEnd, setTouchEnd] = useState(0);
 
   const services = [
     {
@@ -111,39 +113,146 @@ const Services = () => {
     }
   };
 
+  // Touch handlers for mobile swipe
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > 50;
+    const isRightSwipe = distance < -50;
+
+    if (isLeftSwipe) {
+      nextSlide();
+    } else if (isRightSwipe) {
+      prevSlide();
+    }
+  };
+
   useEffect(() => {
     const interval = setInterval(nextSlide, 5000);
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <section id="services" className="py-20 bg-background relative overflow-hidden">
+    <section id="services" className="py-12 sm:py-16 lg:py-20 bg-background relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-l from-blue-500/20 to-transparent rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-r from-purple-500/20 to-transparent rounded-full blur-3xl"></div>
+        <div className="absolute top-0 right-0 w-48 h-48 sm:w-96 sm:h-96 bg-gradient-to-l from-blue-500/20 to-transparent rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 w-48 h-48 sm:w-96 sm:h-96 bg-gradient-to-r from-purple-500/20 to-transparent rounded-full blur-3xl"></div>
       </div>
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center mb-8 sm:mb-12 lg:mb-16">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6">
             Our <span className="gradient-text">Services</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto px-4">
             We offer comprehensive technology solutions to help your business thrive in the digital age.
           </p>
         </div>
 
-        {/* 3D Carousel Container */}
-        <div className="relative h-[600px] flex items-center justify-center perspective-1000">
-          <div className="relative w-full max-w-6xl">
+        {/* Mobile Card Layout (visible on small screens) */}
+        <div className="block lg:hidden">
+          <div className="relative">
+            {/* Current service card */}
+            <div className="bg-card/80 backdrop-blur-xl rounded-2xl border border-gray-700/50 overflow-hidden shadow-2xl mx-4">
+              <div 
+                className="h-48 bg-cover bg-center relative"
+                style={{
+                  backgroundImage: `url(${services[currentIndex].backgroundImage})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center'
+                }}
+              >
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                <div className="absolute bottom-4 left-4">
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${services[currentIndex].gradient} flex items-center justify-center mb-2`}>
+                    <services[currentIndex].icon className="w-6 h-6 text-white" />
+                  </div>
+                </div>
+              </div>
+              
+              <div className="p-6">
+                <h3 className="text-2xl font-bold mb-3 text-white">
+                  {services[currentIndex].title}
+                </h3>
+                <p className="text-gray-300 mb-4 leading-relaxed">
+                  {services[currentIndex].description}
+                </p>
+                
+                {/* Features */}
+                <div className="grid grid-cols-2 gap-2 mb-6">
+                  {services[currentIndex].features.map((feature, idx) => (
+                    <div key={idx} className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
+                      <span className="text-sm text-gray-300">{feature}</span>
+                    </div>
+                  ))}
+                </div>
+                
+                <Button
+                  onClick={() => navigate('/contact')}
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                >
+                  Learn More
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+            
+            {/* Mobile Navigation Dots */}
+            <div className="flex justify-center space-x-2 mt-6">
+              {services.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentIndex(index)}
+                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                    index === currentIndex 
+                      ? 'bg-blue-400 scale-125' 
+                      : 'bg-gray-600 hover:bg-gray-500'
+                  }`}
+                />
+              ))}
+            </div>
+            
+            {/* Mobile Navigation Arrows */}
+            <button
+              onClick={prevSlide}
+              className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-black/70 transition-colors"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              onClick={nextSlide}
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-black/70 transition-colors"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop 3D Carousel (hidden on small screens) */}
+        <div className="hidden lg:block">
+          <div className="relative h-[600px] flex items-center justify-center perspective-1000">
+            <div className="relative w-full max-w-6xl">
             
             {/* Carousel */}
             <div 
-              className="relative h-[500px] transform-style-preserve-3d transition-transform duration-600 ease-out"
+              className="relative h-[350px] sm:h-[450px] lg:h-[500px] transform-style-preserve-3d transition-transform duration-600 ease-out touch-pan-y"
               style={{
                 transform: `rotateY(${-currentIndex * 120}deg)`
               }}
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
             >
               {services.map((service, index) => {
                 const angle = index * 120;
@@ -152,7 +261,7 @@ const Services = () => {
                 return (
                   <div
                     key={index}
-                    className={`absolute top-0 left-1/2 w-[400px] h-[500px] transform-style-preserve-3d transition-all duration-600 ${
+                    className={`absolute top-0 left-1/2 w-[300px] sm:w-[350px] lg:w-[400px] h-[350px] sm:h-[450px] lg:h-[500px] transform-style-preserve-3d transition-all duration-600 ${
                       isActive ? 'z-20' : 'z-10'
                     }`}
                     style={{

@@ -79,50 +79,40 @@ const Navigation = () => {
             ))}
           </nav>
 
-          {/* Mobile Menu Button - Enhanced */}
+          {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden relative p-3 text-white hover:text-blue-400 transition-all duration-300 rounded-xl hover:bg-white/5 border border-transparent hover:border-blue-500/20"
+            className="md:hidden text-gray-300 hover:text-white transition-colors duration-200"
           >
-            <div className="relative z-10">
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </div>
-            <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-blue-600/10 to-purple-600/10 opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
 
-      {/* Enhanced Mobile Navigation */}
+      {/* Mobile Navigation */}
       {isOpen && (
-        <div className="md:hidden bg-black/95 backdrop-blur-2xl border-t border-blue-500/20 shadow-lg">
-          <nav className="container mx-auto px-6 py-8">
-            <div className="flex flex-col space-y-4">
-              {navItems.map((item, index) => (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  onClick={() => {
-                    setIsOpen(false);
-                    handleNavClick(item.name);
-                  }}
-                  className={`text-lg font-semibold py-4 px-6 rounded-xl transition-all duration-300 border ${
-                    activeItem === item.name
-                      ? 'text-white bg-gradient-to-r from-blue-600/20 to-purple-600/20 border-blue-500/30 shadow-lg shadow-blue-500/20'
-                      : 'text-gray-300 hover:text-white hover:bg-white/5 border-transparent hover:border-blue-500/20'
-                  }`}
-                  style={{
-                    animationDelay: `${index * 100}ms`
-                  }}
-                >
-                  <div className="flex items-center justify-between">
-                    <span>{item.name}</span>
-                    {activeItem === item.name && (
-                      <div className="w-2 h-2 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full"></div>
-                    )}
-                  </div>
-                </Link>
-              ))}
-            </div>
+        <div className="md:hidden bg-black/95 backdrop-blur-sm border-t border-gray-800">
+          <nav className="px-4 py-4 space-y-2">
+            {navItems.map((item) => (
+              <Link
+                key={item.name}
+                to={item.href}
+                onClick={() => handleNavClick(item.name)}
+                className={`block px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-200 ${
+                  activeItem === item.name
+                    ? 'text-white bg-blue-600'
+                    : 'text-gray-300 hover:text-white hover:bg-gray-800'
+                }`}
+              >
+                {item.name}
+              </Link>
+            ))}
+            <Link
+              to="/contact"
+              className="block px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors duration-200 mt-4"
+            >
+              Get Started
+            </Link>
           </nav>
         </div>
       )}
