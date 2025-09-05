@@ -16,31 +16,22 @@ const Navigation = () => {
 
   const navItems = [
     { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Services', href: '#services' },
     { name: 'Projects', href: '#projects' },
-    { name: 'Team', href: '#team' },
-    { name: 'Careers', href: '#careers' },
     { name: 'Contact', href: '#contact' },
   ];
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-      isScrolled ? 'nav-glass' : 'bg-transparent'
+      isScrolled ? 'glass-card border-b border-glass-border' : 'bg-transparent'
     }`}>
       <div className="container mx-auto px-6">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16">
           {/* Logo with glow effect */}
           <div className="flex items-center space-x-3 group">
-            <div className="relative">
-              <img 
-                src="/lovable-uploads/376ff17f-b1d5-4740-b69a-2a5a58b8bed5.png" 
-                alt="MMQ TECH Logo" 
-                className="h-12 w-auto group-hover:animate-glow-pulse transition-all duration-300"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20 rounded-lg blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
+            <div className="w-10 h-10 bg-gradient-to-r from-primary to-primary-hover rounded-lg flex items-center justify-center glow-subtle">
+              <span className="text-white font-bold text-lg">A</span>
             </div>
-            <span className="text-2xl font-bold gradient-text group-hover:animate-pulse">MMQ TECH</span>
+            <span className="text-white font-semibold text-xl">Auctus Labs</span>
           </div>
 
           {/* Desktop Navigation with hover effects */}
@@ -49,48 +40,52 @@ const Navigation = () => {
               <a
                 key={item.name}
                 href={item.href}
-                className="relative text-foreground hover:text-primary transition-all duration-300 font-medium py-2 px-4 rounded-lg hover:bg-primary/10 group"
+                className="text-gray-300 hover:text-primary transition-colors font-medium"
               >
-                <span className="relative z-10">{item.name}</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-accent/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                {item.name}
               </a>
             ))}
-            <Button className="tech-button">
+            <Button variant="outline" size="sm" className="btn-secondary-auctus text-primary hover:text-white font-medium">
+              Login
+            </Button>
+            <Button size="sm" className="btn-auctus text-white font-medium">
               Join the Lab
             </Button>
           </nav>
 
-          {/* Mobile Menu Button with animation */}
+          {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-foreground hover:text-primary transition-all duration-300 p-3 rounded-lg hover:bg-primary/10 hover:shadow-lg"
+            className="md:hidden text-white hover:text-primary transition-colors"
           >
-            <div className="relative">
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </div>
+            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
 
-      {/* Enhanced Mobile Navigation */}
+      {/* Mobile Navigation */}
       {isOpen && (
-        <div className="md:hidden nav-glass animate-slide-in-up">
-          <nav className="container mx-auto px-6 py-8">
-            <div className="flex flex-col space-y-6">
-              {navItems.map((item, index) => (
+        <div className="md:hidden glass-card border-t border-glass-border">
+          <nav className="container mx-auto px-6 py-6">
+            <div className="flex flex-col space-y-4">
+              {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="text-foreground hover:text-primary transition-all duration-300 font-medium py-3 px-4 rounded-lg hover:bg-primary/10 hover:shadow-md"
-                  style={{ animationDelay: `${index * 0.1}s` }}
+                  className="text-gray-300 hover:text-primary transition-colors font-medium py-2"
                 >
                   {item.name}
                 </a>
               ))}
-              <Button className="tech-button w-full mt-4">
-                Join the Lab
-              </Button>
+              <div className="flex flex-col space-y-2 pt-4 border-t border-glass-border">
+                <Button variant="outline" className="btn-secondary-auctus">
+                  Login
+                </Button>
+                <Button className="btn-auctus">
+                  Join the Lab
+                </Button>
+              </div>
             </div>
           </nav>
         </div>

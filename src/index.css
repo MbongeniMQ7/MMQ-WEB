@@ -8,50 +8,58 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Dark Auctus-inspired theme */
-    --background: 225 39% 7%;
-    --foreground: 210 40% 98%;
-
-    --card: 225 39% 9%;
+    /* Auctus Labs inspired color palette */
+    --background: 229 84% 5%;  /* Deep navy blue */
+    --foreground: 210 40% 98%; /* White text */
+    --card: 229 50% 8%;        /* Slightly lighter navy */
     --card-foreground: 210 40% 98%;
-
-    --popover: 225 39% 9%;
+    --popover: 229 50% 8%;
     --popover-foreground: 210 40% 98%;
 
-    /* Tech-inspired color palette */
-    --primary: 210 100% 60%;
-    --primary-foreground: 225 39% 7%;
-    --primary-hover: 210 100% 55%;
-    --primary-glow: 210 100% 70%;
+    /* Primary blue theme */
+    --primary: 217 91% 60%;     /* Bright blue */
+    --primary-foreground: 210 40% 98%;
+    --primary-hover: 217 91% 70%;
+    --primary-glow: 217 91% 80%;
 
-    --secondary: 225 39% 12%;
+    /* Secondary colors */
+    --secondary: 229 40% 12%;   /* Darker blue-gray */
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 225 39% 15%;
-    --muted-foreground: 215 20.2% 65.1%;
+    /* Accent colors */
+    --accent: 229 40% 12%;
+    --accent-foreground: 210 40% 98%;
 
-    --accent: 280 100% 70%;
-    --accent-foreground: 225 39% 7%;
+    /* Muted colors */
+    --muted: 229 30% 15%;
+    --muted-foreground: 217 20% 60%;
 
-    --destructive: 0 84.2% 60.2%;
+    /* Destructive */
+    --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 225 39% 18%;
-    --input: 225 39% 12%;
-    --ring: 210 100% 60%;
+    /* Border & Input */
+    --border: 229 30% 18%;
+    --input: 229 30% 18%;
+    --ring: 217 91% 60%;
 
-    /* Futuristic gradients and effects */
-    --gradient-primary: linear-gradient(135deg, hsl(210 100% 60%), hsl(280 100% 70%));
-    --gradient-secondary: linear-gradient(135deg, hsl(225 39% 9%), hsl(225 39% 15%));
-    --gradient-hero: linear-gradient(135deg, hsl(225 39% 7%) 0%, hsl(210 100% 10%) 50%, hsl(280 100% 15%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(225 39% 9%), hsl(225 39% 12%));
-    --gradient-tech: linear-gradient(135deg, hsl(210 100% 60% / 0.1), hsl(280 100% 70% / 0.1));
-    --shadow-primary: 0 10px 40px -10px hsl(210 100% 60% / 0.4);
-    --shadow-glow: 0 0 30px hsl(210 100% 60% / 0.3);
-    --shadow-card: 0 8px 32px hsl(210 100% 60% / 0.15);
-    --shadow-tech: 0 0 50px hsl(210 100% 60% / 0.2);
+    /* Auctus Labs gradient backgrounds */
+    --gradient-primary: radial-gradient(ellipse at top, hsl(229, 84%, 8%) 0%, hsl(229, 84%, 5%) 50%, hsl(229, 84%, 3%) 100%);
+    --gradient-card: linear-gradient(145deg, hsla(229, 50%, 12%, 0.6) 0%, hsla(229, 50%, 8%, 0.8) 100%);
+    --gradient-button: linear-gradient(135deg, hsl(217, 91%, 60%) 0%, hsl(217, 91%, 50%) 100%);
+    --gradient-hero: radial-gradient(ellipse at center, hsl(229, 84%, 8%) 0%, hsl(229, 84%, 5%) 50%, hsl(229, 84%, 3%) 100%);
 
-    --radius: 0.75rem;
+    /* Glass morphism effects */
+    --glass-bg: hsla(229, 50%, 12%, 0.4);
+    --glass-border: hsla(217, 91%, 60%, 0.2);
+    --glass-shadow: 0 8px 32px 0 hsla(229, 84%, 5%, 0.5);
+
+    /* Glow effects */
+    --glow-blue: 0 0 30px hsla(217, 91%, 60%, 0.4);
+    --glow-blue-strong: 0 0 60px hsla(217, 91%, 60%, 0.6);
+    --glow-subtle: 0 0 20px hsla(217, 91%, 60%, 0.2);
+
+    --radius: 0.5rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -108,7 +116,11 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
+    background: var(--gradient-primary);
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+    min-height: 100vh;
+    overflow-x: hidden;
   }
 
   html {
@@ -117,12 +129,35 @@ All colors MUST be HSL.
 }
 
 @layer components {
-  .gradient-text {
-    @apply bg-gradient-to-r from-primary-glow to-accent bg-clip-text text-transparent;
+  /* Auctus Labs style glass morphism */
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--glass-shadow);
   }
 
-  .gradient-bg {
-    background: var(--gradient-primary);
+  /* Blue glow effects */
+  .glow-blue {
+    box-shadow: var(--glow-blue);
+  }
+
+  .glow-blue-strong {
+    box-shadow: var(--glow-blue-strong);
+  }
+
+  .glow-subtle {
+    box-shadow: var(--glow-subtle);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(217, 91%, 70%) 0%, hsl(217, 91%, 90%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 10px hsla(217, 91%, 60%, 0.3));
   }
 
   .hero-gradient {
@@ -133,35 +168,22 @@ All colors MUST be HSL.
     background: var(--gradient-card);
   }
 
-  .tech-gradient {
-    background: var(--gradient-tech);
+  /* Hover animations */
+  .hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .card-glow {
-    box-shadow: var(--shadow-card);
-    border: 1px solid hsl(var(--border));
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--glow-blue);
   }
 
-  .tech-glow {
-    box-shadow: var(--shadow-tech);
+  .hover-glow {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .tech-grid {
-    background-image: 
-      linear-gradient(hsl(210 100% 60% / 0.1) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(210 100% 60% / 0.1) 1px, transparent 1px);
-    background-size: 50px 50px;
-    animation: grid-move 20s linear infinite;
-  }
-
-  .tech-orb {
-    @apply absolute rounded-full blur-xl opacity-70 animate-pulse;
-    background: radial-gradient(circle, hsl(210 100% 60% / 0.4), transparent);
-  }
-
-  .floating-element {
-    @apply absolute opacity-20;
-    animation: float 6s ease-in-out infinite;
+  .hover-glow:hover {
+    box-shadow: var(--glow-blue-strong);
   }
 
   .fade-in {
@@ -172,39 +194,61 @@ All colors MUST be HSL.
     @apply opacity-100 translate-y-0;
   }
 
-  .hover-lift {
-    @apply transition-all duration-500 hover:translate-y-[-12px];
+  /* Button styles inspired by Auctus Labs */
+  .btn-auctus {
+    background: var(--gradient-button);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
   }
 
-  .hover-lift:hover {
-    box-shadow: var(--shadow-tech);
-  }
-
-  .tech-button {
-    @apply relative overflow-hidden px-8 py-4 rounded-full font-semibold transition-all duration-500 hover:scale-105 border;
-    background: var(--gradient-primary);
-    border-color: hsl(var(--primary) / 0.3);
-    color: hsl(var(--primary-foreground));
-    box-shadow: var(--shadow-glow);
-  }
-
-  .tech-button::before {
+  .btn-auctus::before {
     content: '';
-    @apply absolute inset-0 opacity-0 transition-opacity duration-500;
-    background: linear-gradient(135deg, hsl(var(--accent) / 0.8), hsl(var(--primary-glow) / 0.8));
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsla(217, 91%, 80%, 0.4), transparent);
+    transition: left 0.5s;
   }
 
-  .tech-button:hover::before {
-    @apply opacity-100;
+  .btn-auctus:hover::before {
+    left: 100%;
   }
 
-  .tech-button:hover {
-    transform: scale(1.05) translateY(-2px);
-    box-shadow: var(--shadow-tech);
+  .btn-auctus:hover {
+    box-shadow: var(--glow-blue);
+    transform: translateY(-2px);
   }
 
-  .tech-button > * {
-    @apply relative z-10;
+  /* Secondary button style */
+  .btn-secondary-auctus {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-secondary-auctus:hover {
+    background: var(--glass-bg);
+    box-shadow: var(--glow-subtle);
+  }
+
+  /* Card hover effects */
+  .card-auctus {
+    background: var(--gradient-card);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-auctus:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--glow-blue);
+    border-color: hsla(217, 91%, 60%, 0.4);
   }
 
   .nav-glass {
@@ -217,25 +261,5 @@ All colors MUST be HSL.
     @apply backdrop-blur-sm;
     background: hsl(var(--card) / 0.5);
     border: 1px solid hsl(var(--border) / 0.3);
-  }
-
-  .interactive-card {
-    @apply transition-all duration-500 hover:scale-105 cursor-pointer;
-    background: var(--gradient-card);
-    border: 1px solid hsl(var(--border));
-  }
-
-  .interactive-card:hover {
-    border-color: hsl(var(--primary) / 0.5);
-    box-shadow: var(--shadow-card);
-  }
-
-  .skill-meter {
-    @apply relative h-2 bg-muted rounded-full overflow-hidden;
-  }
-
-  .skill-fill {
-    @apply h-full rounded-full transition-all duration-1000 ease-out;
-    background: var(--gradient-primary);
   }
 }

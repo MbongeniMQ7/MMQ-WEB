@@ -63,7 +63,13 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
-				}
+				},
+				// Auctus Labs inspired colors
+				'blue-glow': 'hsl(217, 91%, 60%)',
+				'navy-deep': 'hsl(229, 84%, 5%)',
+				'navy-light': 'hsl(229, 50%, 12%)',
+				'glass-border': 'hsla(217, 91%, 60%, 0.2)',
+				'glass-bg': 'hsla(229, 50%, 12%, 0.4)'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -152,6 +158,14 @@ export default {
 					'50%': {
 						filter: 'brightness(1.2) drop-shadow(0 0 25px hsl(var(--primary) / 0.8))'
 					}
+				},
+				'pulse-blue': {
+					'0%, 100%': {
+						boxShadow: '0 0 10px hsla(217, 91%, 60%, 0.3)'
+					},
+					'50%': {
+						boxShadow: '0 0 30px hsla(217, 91%, 60%, 0.6)'
+					}
 				}
 			},
 			animation: {
@@ -163,7 +177,8 @@ export default {
 				'grid-move': 'grid-move 20s linear infinite',
 				'tech-spin': 'tech-spin 8s linear infinite',
 				'slide-in-up': 'slide-in-up 0.6s ease-out',
-				'glow-pulse': 'glow-pulse 2s ease-in-out infinite'
+				'glow-pulse': 'glow-pulse 2s ease-in-out infinite',
+				'pulse-blue': 'pulse-blue 3s infinite'
 			}
 		}
 	},
